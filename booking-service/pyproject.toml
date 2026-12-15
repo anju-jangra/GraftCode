@@ -1,0 +1,6 @@
+[project]
+name = "booking-service"
+version = "1.0.0"
+description = "Graftcode-exposed Python booking system for rooms, desks, and consultations"
+requires-python = ">=3.10"
+dependencies = []

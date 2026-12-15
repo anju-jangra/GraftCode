@@ -1,0 +1,23 @@
+services:
+  booking-gateway:
+    build: .
+    container_name: graftcode_booking_mcp
+    ports:
+      - "80:80"
+      - "81:81"
+    env_file:
+      - .env
+    environment:
+      BOOKING_DB_PATH: /usr/app/data/bookings.db
+    volumes:
+      - booking_data:/usr/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/status"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  booking_data:
